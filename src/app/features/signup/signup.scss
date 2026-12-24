@@ -61,3 +61,16 @@ button {
   text-align: center;
   color: #525866;
 }
+
+.signup-success {
+  text-align: center;
+  p {
+    line-height: 1.6;
+  }
+}
+
+.submission-error {
+  color: var(--mat-sys-error);
+  font-size: 0.875rem;
+  margin: 0;
+}

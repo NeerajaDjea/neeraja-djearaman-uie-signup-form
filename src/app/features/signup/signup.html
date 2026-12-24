@@ -1,37 +1,56 @@
 <main class="signup-page">
   <section class="signup-card" aria-labelledby="signup-heading">
-    <h1 id="signup-heading">Sign up for updates</h1>
+    @if (status() === 'success') {
+      <div class="signup-success" role="status">
+        <h1 id="signup-heading">Thank you!</h1>
+        <p>Your signup has been completed successfully.</p>
+        <p>This is a demonstration. No subscription has been created.</p>
+      </div>
+      <button mat-stroked-button type="button" (click)="resetForm()">Back to signup</button>
+    } @else {
+      <h1 id="signup-heading">Sign up for updates</h1>
 
-    <p class="signup-description">
-      Be the first to hear about our latest products, services and news.
-    </p>
+      <p class="signup-description">
+        Be the first to hear about our latest products, services and news.
+      </p>
 
-    <p class="required-note">All fields are required.</p>
+      <p class="required-note">All fields are required.</p>
 
-    <form [formGroup]="form">
-      @for (field of fields; track field.name) {
-        <mat-form-field appearance="outline">
-          <mat-label>{{ field.label }}</mat-label>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        @for (field of fields; track field.name) {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ field.label }}</mat-label>
 
-          <input
-            matInput
-            [type]="field.type"
-            [formControlName]="field.name"
-            [required]="field.required"
-            [attr.autocomplete]="field.autocomplete"
-          />
-          @if (form.controls[field.name].hasError('required')) {
-            <mat-error>{{ field.label }} is required.</mat-error>
-          } @else if (form.controls[field.name].hasError('pattern')) {
-            <mat-error> Please enter a valid {{ field.label.toLowerCase() }}. </mat-error>
-          } @else if (form.controls[field.name].hasError('email')) {
-            <mat-error>Please enter a valid email address.</mat-error>
-          }
-        </mat-form-field>
-      }
-
-      <button mat-flat-button type="submit" [disabled]="form.invalid">Sign up</button>
-    </form>
+            <input
+              matInput
+              [type]="field.type"
+              [formControlName]="field.name"
+              [required]="field.required"
+              [attr.autocomplete]="field.autocomplete"
+            />
+            @if (form.controls[field.name].hasError('required')) {
+              <mat-error>{{ field.label }} is required.</mat-error>
+            } @else if (form.controls[field.name].hasError('pattern')) {
+              <mat-error> Please enter a valid {{ field.label.toLowerCase() }}. </mat-error>
+            } @else if (form.controls[field.name].hasError('email')) {
+              <mat-error>Please enter a valid email address.</mat-error>
+            }
+          </mat-form-field>
+        }
+        @if (status() === 'error') {
+          <p class="submission-error" role="alert">
+            We couldn't complete your signup. Please try again.
+          </p>
+        }
+        <button
+          mat-flat-button
+          type="submit"
+          [disabled]="form.invalid || isSubmitting() || status() === 'success'"
+        >
+          {{ isSubmitting() ? 'Signing up…' : 'Sign up' }}
+        </button>
+      </form>
+    }
   </section>
 
   <footer class="signup-footer">Demonstration only · Please use fictional details</footer>
