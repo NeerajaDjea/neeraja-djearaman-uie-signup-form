@@ -5,6 +5,7 @@ import { worker } from './mocks/browser';
 
 worker
   .start({
+    onUnhandledFrame: 'bypass',
     serviceWorker: {
       url: new URL('mockServiceWorker.js', document.baseURI).href,
     },
