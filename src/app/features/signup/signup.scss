@@ -1,17 +1,18 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #e2eaf8 0%, #f4f7fa 55%, #e7f0f6 100%);
 }
 
 .signup-page {
-  min-height: 100dvh;
+  flex: 1;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
   padding: 1rem;
-  background: linear-gradient(135deg, #e2eaf8 0%, #f4f7fa 55%, #e7f0f6 100%);
 }
 
 .signup-card {
@@ -57,6 +58,9 @@ button {
 }
 
 .signup-footer {
+  border-top: 2px solid #0d9488;
+  background-color: #f4f7fa;
+  padding: 1rem;
   font-size: 0.75rem;
   text-align: center;
   color: #525866;
