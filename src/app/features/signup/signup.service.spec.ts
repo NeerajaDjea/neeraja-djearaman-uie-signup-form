@@ -1,11 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { SignupService } from './signup.service';
 
 describe('SignupService', () => {
   let service: SignupService;
-  let httpTesting: HttpTestingController;
 
   const payload = {
     firstName: 'Jane',
@@ -13,67 +10,41 @@ describe('SignupService', () => {
     email: 'jane@example.com',
   };
 
-  const endpoint = new URL('api/signup', document.baseURI).href;
-
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    });
-
+    TestBed.configureTestingModule({});
     service = TestBed.inject(SignupService);
-    httpTesting = TestBed.inject(HttpTestingController);
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    httpTesting.verify();
+    vi.useRealTimers();
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should submit signup details using POST', () => {
-    const response = {
-      message: 'Signup successful',
-    };
-
+  it('should return a simulated successful signup response', () => {
     const next = vi.fn();
 
     service.signup(payload).subscribe(next);
 
-    const req = httpTesting.expectOne(endpoint);
+    vi.advanceTimersByTime(600);
 
-    expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual(payload);
-
-    req.flush(response);
-
-    expect(next).toHaveBeenCalledExactlyOnceWith(response);
+    expect(next).toHaveBeenCalledExactlyOnceWith({
+      message: 'Signup successful',
+    });
   });
 
-  it('should propagate an HTTP error when signup fails', () => {
+  it('should simulate API response latency', () => {
     const next = vi.fn();
-    const error = vi.fn();
 
-    service.signup(payload).subscribe({ next, error });
+    service.signup(payload).subscribe(next);
 
-    const req = httpTesting.expectOne(endpoint);
-
-    req.flush(
-      { message: 'Service unavailable' },
-      {
-        status: 503,
-        statusText: 'Service Unavailable',
-      },
-    );
-
+    vi.advanceTimersByTime(599);
     expect(next).not.toHaveBeenCalled();
-    expect(error).toHaveBeenCalledTimes(1);
-    expect(error).toHaveBeenCalledWith(
-      expect.objectContaining({
-        status: 503,
-        error: { message: 'Service unavailable' },
-      }),
-    );
+
+    vi.advanceTimersByTime(1);
+    expect(next).toHaveBeenCalledTimes(1);
   });
 });

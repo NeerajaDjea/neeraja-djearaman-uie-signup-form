@@ -2,6 +2,21 @@
 
 A responsive signup form built with Angular 22 and Angular Material.
 
+## Live demo
+
+This branch contains the frontend-only version for GitHub Pages.
+
+API responses are simulated in the browser. No submitted data
+is transmitted or stored.
+
+The `main` branch contains the complete application, including
+the Node.js mock API and HTTP integration tests.
+
+To run this demo locally:
+
+npm ci
+npm run start:ui
+
 ## Getting started
 
 Requires Node.js 24 and npm. Developed and tested using Node.js v24.21.0.
